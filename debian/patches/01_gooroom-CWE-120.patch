@@ -1,0 +1,13 @@
+diff --git a/gnome-panel/libpanel-util/panel-keyfile.c b/gnome-panel/libpanel-util/panel-keyfile.c
+index a4d9df1..f9ba9cf 100644
+--- a/gnome-panel/libpanel-util/panel-keyfile.c
++++ b/gnome-panel/libpanel-util/panel-keyfile.c
+@@ -127,7 +127,7 @@ panel_key_file_to_file (GKeyFile     *keyfile,
+ 		new_length = length + strlen (KEYFILE_TRUSTED_SHEBANG);
+ 		new_data = g_malloc (new_length);
+ 
+-		strcpy (new_data, KEYFILE_TRUSTED_SHEBANG);
++		g_strlcpy (new_data, KEYFILE_TRUSTED_SHEBANG, new_length);
+ 		memcpy (new_data + strlen (KEYFILE_TRUSTED_SHEBANG),
+ 			data, length);
+ 
