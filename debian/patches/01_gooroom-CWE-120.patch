@@ -1,0 +1,19 @@
+Description: Fix security vulnerability CWE-120 (buffer copy without checking size)
+ Replace strcpy with g_strlcpy to prevent potential buffer overflow.
+Author: Gooroom <gooroom@gooroom.kr>
+Forwarded: not-needed
+
+---
+ libpanel-util/panel-keyfile.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+--- a/libpanel-util/panel-keyfile.c
++++ b/libpanel-util/panel-keyfile.c
+@@ -127,7 +127,7 @@ panel_key_file_to_file (GKeyFile     *ke
+ 		new_length = length + strlen (KEYFILE_TRUSTED_SHEBANG);
+ 		new_data = g_malloc (new_length);
+ 
+-		strcpy (new_data, KEYFILE_TRUSTED_SHEBANG);
++		g_strlcpy (new_data, KEYFILE_TRUSTED_SHEBANG, new_length);
+ 		memcpy (new_data + strlen (KEYFILE_TRUSTED_SHEBANG),
+ 			data, length);

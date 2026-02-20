@@ -1,3 +1,13 @@
+gnome-panel (3.56.0-1+grm5u1) gooroom-5.0-unstable; urgency=medium
+
+  [ Gooroom ]
+  * Rebased on Debian stable 3.56.0-1 for Gooroom 5.0
+
+  [ Gooroom Patches ]
+  * 01_gooroom-CWE-120.patch (refreshed for new path)
+
+ -- Gooroom <gooroom@gooroom.kr>  Fri, 20 Feb 2026 15:56:36 +0900
+
 gnome-panel (3.56.0-1) unstable; urgency=medium
 
   * New upstream release.

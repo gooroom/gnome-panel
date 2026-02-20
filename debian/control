@@ -1,9 +1,8 @@
 Source: gnome-panel
 Section: gnome
 Priority: optional
-Maintainer: Debian GNOME Maintainers <pkg-gnome-maintainers@lists.alioth.debian.org>
-Uploaders: Dmitry Shachnev <mitya57@debian.org>,
-           Jeremy Bicha <jbicha@ubuntu.com>
+Maintainer: Gooroom <gooroom@gooroom.kr>
+XSBC-Original-Maintainer: Debian GNOME Maintainers <pkg-gnome-maintainers@lists.alioth.debian.org>
 Build-Depends: debhelper-compat (= 13),
                evolution-data-server-dev (>= 3.45),
                gnome-pkg-tools (>= 0.17),
@@ -31,8 +30,8 @@ Build-Depends: debhelper-compat (= 13),
                pkgconf,
                yelp-tools
 Standards-Version: 4.7.2
-Vcs-Browser: https://salsa.debian.org/gnome-team/gnome-panel
-Vcs-Git: https://salsa.debian.org/gnome-team/gnome-panel.git
+Vcs-Browser: https://github.com/gooroom/gnome-panel
+Vcs-Git: https://github.com/gooroom/gnome-panel.git
 Homepage: https://wiki.gnome.org/Projects/GnomePanel
 
 Package: gnome-panel

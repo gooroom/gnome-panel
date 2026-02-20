@@ -1,0 +1,6 @@
+# Gooroom local package - not intended for Debian upload
+gnome-panel source: no-nmu-in-changelog
+gnome-panel source: source-nmu-has-incorrect-version-number
+gnome-panel source: latest-debian-changelog-entry-without-new-date
+# Ubuntu-specific field for tracking original maintainer
+gnome-panel source: unknown-field Original-Maintainer
