@@ -17,6 +17,52 @@
 #  include <gio/gunixfdlist.h>
 #endif
 
+#ifdef G_ENABLE_DEBUG
+#define g_marshal_value_peek_boolean(v)  g_value_get_boolean (v)
+#define g_marshal_value_peek_char(v)     g_value_get_schar (v)
+#define g_marshal_value_peek_uchar(v)    g_value_get_uchar (v)
+#define g_marshal_value_peek_int(v)      g_value_get_int (v)
+#define g_marshal_value_peek_uint(v)     g_value_get_uint (v)
+#define g_marshal_value_peek_long(v)     g_value_get_long (v)
+#define g_marshal_value_peek_ulong(v)    g_value_get_ulong (v)
+#define g_marshal_value_peek_int64(v)    g_value_get_int64 (v)
+#define g_marshal_value_peek_uint64(v)   g_value_get_uint64 (v)
+#define g_marshal_value_peek_enum(v)     g_value_get_enum (v)
+#define g_marshal_value_peek_flags(v)    g_value_get_flags (v)
+#define g_marshal_value_peek_float(v)    g_value_get_float (v)
+#define g_marshal_value_peek_double(v)   g_value_get_double (v)
+#define g_marshal_value_peek_string(v)   (char*) g_value_get_string (v)
+#define g_marshal_value_peek_param(v)    g_value_get_param (v)
+#define g_marshal_value_peek_boxed(v)    g_value_get_boxed (v)
+#define g_marshal_value_peek_pointer(v)  g_value_get_pointer (v)
+#define g_marshal_value_peek_object(v)   g_value_get_object (v)
+#define g_marshal_value_peek_variant(v)  g_value_get_variant (v)
+#else /* !G_ENABLE_DEBUG */
+/* WARNING: This code accesses GValues directly, which is UNSUPPORTED API.
+ *          Do not access GValues directly in your code. Instead, use the
+ *          g_value_get_*() functions
+ */
+#define g_marshal_value_peek_boolean(v)  (v)->data[0].v_int
+#define g_marshal_value_peek_char(v)     (v)->data[0].v_int
+#define g_marshal_value_peek_uchar(v)    (v)->data[0].v_uint
+#define g_marshal_value_peek_int(v)      (v)->data[0].v_int
+#define g_marshal_value_peek_uint(v)     (v)->data[0].v_uint
+#define g_marshal_value_peek_long(v)     (v)->data[0].v_long
+#define g_marshal_value_peek_ulong(v)    (v)->data[0].v_ulong
+#define g_marshal_value_peek_int64(v)    (v)->data[0].v_int64
+#define g_marshal_value_peek_uint64(v)   (v)->data[0].v_uint64
+#define g_marshal_value_peek_enum(v)     (v)->data[0].v_long
+#define g_marshal_value_peek_flags(v)    (v)->data[0].v_ulong
+#define g_marshal_value_peek_float(v)    (v)->data[0].v_float
+#define g_marshal_value_peek_double(v)   (v)->data[0].v_double
+#define g_marshal_value_peek_string(v)   (v)->data[0].v_pointer
+#define g_marshal_value_peek_param(v)    (v)->data[0].v_pointer
+#define g_marshal_value_peek_boxed(v)    (v)->data[0].v_pointer
+#define g_marshal_value_peek_pointer(v)  (v)->data[0].v_pointer
+#define g_marshal_value_peek_object(v)   (v)->data[0].v_pointer
+#define g_marshal_value_peek_variant(v)  (v)->data[0].v_pointer
+#endif /* !G_ENABLE_DEBUG */
+
 typedef struct
 {
   GDBusArgInfo parent_struct;
@@ -151,6 +197,100 @@ _g_value_equal (const GValue *a, const GValue *b)
   return ret;
 }
 
+static void
+_g_dbus_codegen_marshal_BOOLEAN__OBJECT_INT_INT (
+    GClosure     *closure,
+    GValue       *return_value,
+    unsigned int  n_param_values,
+    const GValue *param_values,
+    void         *invocation_hint G_GNUC_UNUSED,
+    void         *marshal_data)
+{
+  typedef gboolean (*_GDbusCodegenMarshalBoolean_ObjectIntIntFunc)
+       (void *data1,
+        GDBusMethodInvocation *arg_method_invocation,
+        gint arg_x,
+        gint arg_y,
+        void *data2);
+  _GDbusCodegenMarshalBoolean_ObjectIntIntFunc callback;
+  GCClosure *cc = (GCClosure*) closure;
+  void *data1, *data2;
+  gboolean v_return;
+
+  g_return_if_fail (return_value != NULL);
+  g_return_if_fail (n_param_values == 4);
+
+  if (G_CCLOSURE_SWAP_DATA (closure))
+    {
+      data1 = closure->data;
+      data2 = g_value_peek_pointer (param_values + 0);
+    }
+  else
+    {
+      data1 = g_value_peek_pointer (param_values + 0);
+      data2 = closure->data;
+    }
+
+  callback = (_GDbusCodegenMarshalBoolean_ObjectIntIntFunc)
+    (marshal_data ? marshal_data : cc->callback);
+
+  v_return =
+    callback (data1,
+              g_marshal_value_peek_object (param_values + 1),
+              g_marshal_value_peek_int (param_values + 2),
+              g_marshal_value_peek_int (param_values + 3),
+              data2);
+
+  g_value_set_boolean (return_value, v_return);
+}
+
+static void
+_g_dbus_codegen_marshal_BOOLEAN__OBJECT_INT_STRING (
+    GClosure     *closure,
+    GValue       *return_value,
+    unsigned int  n_param_values,
+    const GValue *param_values,
+    void         *invocation_hint G_GNUC_UNUSED,
+    void         *marshal_data)
+{
+  typedef gboolean (*_GDbusCodegenMarshalBoolean_ObjectIntStringFunc)
+       (void *data1,
+        GDBusMethodInvocation *arg_method_invocation,
+        gint arg_delta,
+        const gchar *arg_orientation,
+        void *data2);
+  _GDbusCodegenMarshalBoolean_ObjectIntStringFunc callback;
+  GCClosure *cc = (GCClosure*) closure;
+  void *data1, *data2;
+  gboolean v_return;
+
+  g_return_if_fail (return_value != NULL);
+  g_return_if_fail (n_param_values == 4);
+
+  if (G_CCLOSURE_SWAP_DATA (closure))
+    {
+      data1 = closure->data;
+      data2 = g_value_peek_pointer (param_values + 0);
+    }
+  else
+    {
+      data1 = g_value_peek_pointer (param_values + 0);
+      data2 = closure->data;
+    }
+
+  callback = (_GDbusCodegenMarshalBoolean_ObjectIntStringFunc)
+    (marshal_data ? marshal_data : cc->callback);
+
+  v_return =
+    callback (data1,
+              g_marshal_value_peek_object (param_values + 1),
+              g_marshal_value_peek_int (param_values + 2),
+              g_marshal_value_peek_string (param_values + 3),
+              data2);
+
+  g_value_set_boolean (return_value, v_return);
+}
+
 /* ------------------------------------------------------------------------
  * Code for interface org.kde.StatusNotifierItem
  * ------------------------------------------------------------------------
@@ -163,6 +303,19 @@ _g_value_equal (const GValue *a, const GValue *b)
  *
  * This section contains code for working with the <link linkend="gdbus-interface-org-kde-StatusNotifierItem.top_of_page">org.kde.StatusNotifierItem</link> D-Bus interface in C.
  */
+
+enum
+{
+  SN__ITEM_V0_GEN_NEW_TITLE,
+  SN__ITEM_V0_GEN_NEW_ICON,
+  SN__ITEM_V0_GEN_NEW_ATTENTION_ICON,
+  SN__ITEM_V0_GEN_NEW_OVERLAY_ICON,
+  SN__ITEM_V0_GEN_NEW_TOOL_TIP,
+  SN__ITEM_V0_GEN_NEW_STATUS,
+  SN__ITEM_V0_GEN_NEW_ICON_THEME_PATH,
+};
+
+static unsigned SN__ITEM_V0_GEN_SIGNALS[7] = { 0 };
 
 /* ---- Introspection data for org.kde.StatusNotifierItem ---- */
 
@@ -771,6 +924,149 @@ sn_item_v0_gen_override_properties (GObjectClass *klass, guint property_id_begin
 }
 
 
+inline static void
+sn_item_v0_gen_signal_marshal_new_title (
+    GClosure     *closure,
+    GValue       *return_value,
+    unsigned int  n_param_values,
+    const GValue *param_values,
+    void         *invocation_hint,
+    void         *marshal_data)
+{
+  g_cclosure_marshal_VOID__VOID (closure,
+    return_value, n_param_values, param_values, invocation_hint, marshal_data);
+}
+
+inline static void
+sn_item_v0_gen_signal_marshal_new_icon (
+    GClosure     *closure,
+    GValue       *return_value,
+    unsigned int  n_param_values,
+    const GValue *param_values,
+    void         *invocation_hint,
+    void         *marshal_data)
+{
+  g_cclosure_marshal_VOID__VOID (closure,
+    return_value, n_param_values, param_values, invocation_hint, marshal_data);
+}
+
+inline static void
+sn_item_v0_gen_signal_marshal_new_attention_icon (
+    GClosure     *closure,
+    GValue       *return_value,
+    unsigned int  n_param_values,
+    const GValue *param_values,
+    void         *invocation_hint,
+    void         *marshal_data)
+{
+  g_cclosure_marshal_VOID__VOID (closure,
+    return_value, n_param_values, param_values, invocation_hint, marshal_data);
+}
+
+inline static void
+sn_item_v0_gen_signal_marshal_new_overlay_icon (
+    GClosure     *closure,
+    GValue       *return_value,
+    unsigned int  n_param_values,
+    const GValue *param_values,
+    void         *invocation_hint,
+    void         *marshal_data)
+{
+  g_cclosure_marshal_VOID__VOID (closure,
+    return_value, n_param_values, param_values, invocation_hint, marshal_data);
+}
+
+inline static void
+sn_item_v0_gen_signal_marshal_new_tool_tip (
+    GClosure     *closure,
+    GValue       *return_value,
+    unsigned int  n_param_values,
+    const GValue *param_values,
+    void         *invocation_hint,
+    void         *marshal_data)
+{
+  g_cclosure_marshal_VOID__VOID (closure,
+    return_value, n_param_values, param_values, invocation_hint, marshal_data);
+}
+
+inline static void
+sn_item_v0_gen_signal_marshal_new_status (
+    GClosure     *closure,
+    GValue       *return_value,
+    unsigned int  n_param_values,
+    const GValue *param_values,
+    void         *invocation_hint,
+    void         *marshal_data)
+{
+  g_cclosure_marshal_VOID__STRING (closure,
+    return_value, n_param_values, param_values, invocation_hint, marshal_data);
+}
+
+inline static void
+sn_item_v0_gen_signal_marshal_new_icon_theme_path (
+    GClosure     *closure,
+    GValue       *return_value,
+    unsigned int  n_param_values,
+    const GValue *param_values,
+    void         *invocation_hint,
+    void         *marshal_data)
+{
+  g_cclosure_marshal_VOID__STRING (closure,
+    return_value, n_param_values, param_values, invocation_hint, marshal_data);
+}
+
+inline static void
+sn_item_v0_gen_method_marshal_context_menu (
+    GClosure     *closure,
+    GValue       *return_value,
+    unsigned int  n_param_values,
+    const GValue *param_values,
+    void         *invocation_hint,
+    void         *marshal_data)
+{
+  _g_dbus_codegen_marshal_BOOLEAN__OBJECT_INT_INT (closure,
+    return_value, n_param_values, param_values, invocation_hint, marshal_data);
+}
+
+inline static void
+sn_item_v0_gen_method_marshal_activate (
+    GClosure     *closure,
+    GValue       *return_value,
+    unsigned int  n_param_values,
+    const GValue *param_values,
+    void         *invocation_hint,
+    void         *marshal_data)
+{
+  _g_dbus_codegen_marshal_BOOLEAN__OBJECT_INT_INT (closure,
+    return_value, n_param_values, param_values, invocation_hint, marshal_data);
+}
+
+inline static void
+sn_item_v0_gen_method_marshal_secondary_activate (
+    GClosure     *closure,
+    GValue       *return_value,
+    unsigned int  n_param_values,
+    const GValue *param_values,
+    void         *invocation_hint,
+    void         *marshal_data)
+{
+  _g_dbus_codegen_marshal_BOOLEAN__OBJECT_INT_INT (closure,
+    return_value, n_param_values, param_values, invocation_hint, marshal_data);
+}
+
+inline static void
+sn_item_v0_gen_method_marshal_scroll (
+    GClosure     *closure,
+    GValue       *return_value,
+    unsigned int  n_param_values,
+    const GValue *param_values,
+    void         *invocation_hint,
+    void         *marshal_data)
+{
+  _g_dbus_codegen_marshal_BOOLEAN__OBJECT_INT_STRING (closure,
+    return_value, n_param_values, param_values, invocation_hint, marshal_data);
+}
+
 
 /**
  * SnItemV0Gen:
@@ -838,7 +1134,7 @@ sn_item_v0_gen_default_init (SnItemV0GenIface *iface)
     G_STRUCT_OFFSET (SnItemV0GenIface, handle_context_menu),
     g_signal_accumulator_true_handled,
     NULL,
-    g_cclosure_marshal_generic,
+      sn_item_v0_gen_method_marshal_context_menu,
     G_TYPE_BOOLEAN,
     3,
     G_TYPE_DBUS_METHOD_INVOCATION, G_TYPE_INT, G_TYPE_INT);
@@ -862,7 +1158,7 @@ sn_item_v0_gen_default_init (SnItemV0GenIface *iface)
     G_STRUCT_OFFSET (SnItemV0GenIface, handle_activate),
     g_signal_accumulator_true_handled,
     NULL,
-    g_cclosure_marshal_generic,
+      sn_item_v0_gen_method_marshal_activate,
     G_TYPE_BOOLEAN,
     3,
     G_TYPE_DBUS_METHOD_INVOCATION, G_TYPE_INT, G_TYPE_INT);
@@ -886,7 +1182,7 @@ sn_item_v0_gen_default_init (SnItemV0GenIface *iface)
     G_STRUCT_OFFSET (SnItemV0GenIface, handle_secondary_activate),
     g_signal_accumulator_true_handled,
     NULL,
-    g_cclosure_marshal_generic,
+      sn_item_v0_gen_method_marshal_secondary_activate,
     G_TYPE_BOOLEAN,
     3,
     G_TYPE_DBUS_METHOD_INVOCATION, G_TYPE_INT, G_TYPE_INT);
@@ -910,7 +1206,7 @@ sn_item_v0_gen_default_init (SnItemV0GenIface *iface)
     G_STRUCT_OFFSET (SnItemV0GenIface, handle_scroll),
     g_signal_accumulator_true_handled,
     NULL,
-    g_cclosure_marshal_generic,
+      sn_item_v0_gen_method_marshal_scroll,
     G_TYPE_BOOLEAN,
     3,
     G_TYPE_DBUS_METHOD_INVOCATION, G_TYPE_INT, G_TYPE_STRING);
@@ -924,15 +1220,16 @@ sn_item_v0_gen_default_init (SnItemV0GenIface *iface)
    *
    * On the service-side, this signal can be used with e.g. g_signal_emit_by_name() to make the object emit the D-Bus signal.
    */
-  g_signal_new ("new-title",
-    G_TYPE_FROM_INTERFACE (iface),
-    G_SIGNAL_RUN_LAST,
-    G_STRUCT_OFFSET (SnItemV0GenIface, new_title),
-    NULL,
-    NULL,
-    g_cclosure_marshal_generic,
-    G_TYPE_NONE,
-    0);
+  SN__ITEM_V0_GEN_SIGNALS[SN__ITEM_V0_GEN_NEW_TITLE] =
+    g_signal_new ("new-title",
+      G_TYPE_FROM_INTERFACE (iface),
+      G_SIGNAL_RUN_LAST,
+      G_STRUCT_OFFSET (SnItemV0GenIface, new_title),
+      NULL,
+      NULL,
+      sn_item_v0_gen_signal_marshal_new_title,
+      G_TYPE_NONE,
+      0);
 
   /**
    * SnItemV0Gen::new-icon:
@@ -942,15 +1239,16 @@ sn_item_v0_gen_default_init (SnItemV0GenIface *iface)
    *
    * On the service-side, this signal can be used with e.g. g_signal_emit_by_name() to make the object emit the D-Bus signal.
    */
-  g_signal_new ("new-icon",
-    G_TYPE_FROM_INTERFACE (iface),
-    G_SIGNAL_RUN_LAST,
-    G_STRUCT_OFFSET (SnItemV0GenIface, new_icon),
-    NULL,
-    NULL,
-    g_cclosure_marshal_generic,
-    G_TYPE_NONE,
-    0);
+  SN__ITEM_V0_GEN_SIGNALS[SN__ITEM_V0_GEN_NEW_ICON] =
+    g_signal_new ("new-icon",
+      G_TYPE_FROM_INTERFACE (iface),
+      G_SIGNAL_RUN_LAST,
+      G_STRUCT_OFFSET (SnItemV0GenIface, new_icon),
+      NULL,
+      NULL,
+      sn_item_v0_gen_signal_marshal_new_icon,
+      G_TYPE_NONE,
+      0);
 
   /**
    * SnItemV0Gen::new-attention-icon:
@@ -960,15 +1258,16 @@ sn_item_v0_gen_default_init (SnItemV0GenIface *iface)
    *
    * On the service-side, this signal can be used with e.g. g_signal_emit_by_name() to make the object emit the D-Bus signal.
    */
-  g_signal_new ("new-attention-icon",
-    G_TYPE_FROM_INTERFACE (iface),
-    G_SIGNAL_RUN_LAST,
-    G_STRUCT_OFFSET (SnItemV0GenIface, new_attention_icon),
-    NULL,
-    NULL,
-    g_cclosure_marshal_generic,
-    G_TYPE_NONE,
-    0);
+  SN__ITEM_V0_GEN_SIGNALS[SN__ITEM_V0_GEN_NEW_ATTENTION_ICON] =
+    g_signal_new ("new-attention-icon",
+      G_TYPE_FROM_INTERFACE (iface),
+      G_SIGNAL_RUN_LAST,
+      G_STRUCT_OFFSET (SnItemV0GenIface, new_attention_icon),
+      NULL,
+      NULL,
+      sn_item_v0_gen_signal_marshal_new_attention_icon,
+      G_TYPE_NONE,
+      0);
 
   /**
    * SnItemV0Gen::new-overlay-icon:
@@ -978,15 +1277,16 @@ sn_item_v0_gen_default_init (SnItemV0GenIface *iface)
    *
    * On the service-side, this signal can be used with e.g. g_signal_emit_by_name() to make the object emit the D-Bus signal.
    */
-  g_signal_new ("new-overlay-icon",
-    G_TYPE_FROM_INTERFACE (iface),
-    G_SIGNAL_RUN_LAST,
-    G_STRUCT_OFFSET (SnItemV0GenIface, new_overlay_icon),
-    NULL,
-    NULL,
-    g_cclosure_marshal_generic,
-    G_TYPE_NONE,
-    0);
+  SN__ITEM_V0_GEN_SIGNALS[SN__ITEM_V0_GEN_NEW_OVERLAY_ICON] =
+    g_signal_new ("new-overlay-icon",
+      G_TYPE_FROM_INTERFACE (iface),
+      G_SIGNAL_RUN_LAST,
+      G_STRUCT_OFFSET (SnItemV0GenIface, new_overlay_icon),
+      NULL,
+      NULL,
+      sn_item_v0_gen_signal_marshal_new_overlay_icon,
+      G_TYPE_NONE,
+      0);
 
   /**
    * SnItemV0Gen::new-tool-tip:
@@ -996,15 +1296,16 @@ sn_item_v0_gen_default_init (SnItemV0GenIface *iface)
    *
    * On the service-side, this signal can be used with e.g. g_signal_emit_by_name() to make the object emit the D-Bus signal.
    */
-  g_signal_new ("new-tool-tip",
-    G_TYPE_FROM_INTERFACE (iface),
-    G_SIGNAL_RUN_LAST,
-    G_STRUCT_OFFSET (SnItemV0GenIface, new_tool_tip),
-    NULL,
-    NULL,
-    g_cclosure_marshal_generic,
-    G_TYPE_NONE,
-    0);
+  SN__ITEM_V0_GEN_SIGNALS[SN__ITEM_V0_GEN_NEW_TOOL_TIP] =
+    g_signal_new ("new-tool-tip",
+      G_TYPE_FROM_INTERFACE (iface),
+      G_SIGNAL_RUN_LAST,
+      G_STRUCT_OFFSET (SnItemV0GenIface, new_tool_tip),
+      NULL,
+      NULL,
+      sn_item_v0_gen_signal_marshal_new_tool_tip,
+      G_TYPE_NONE,
+      0);
 
   /**
    * SnItemV0Gen::new-status:
@@ -1015,15 +1316,16 @@ sn_item_v0_gen_default_init (SnItemV0GenIface *iface)
    *
    * On the service-side, this signal can be used with e.g. g_signal_emit_by_name() to make the object emit the D-Bus signal.
    */
-  g_signal_new ("new-status",
-    G_TYPE_FROM_INTERFACE (iface),
-    G_SIGNAL_RUN_LAST,
-    G_STRUCT_OFFSET (SnItemV0GenIface, new_status),
-    NULL,
-    NULL,
-    g_cclosure_marshal_generic,
-    G_TYPE_NONE,
-    1, G_TYPE_STRING);
+  SN__ITEM_V0_GEN_SIGNALS[SN__ITEM_V0_GEN_NEW_STATUS] =
+    g_signal_new ("new-status",
+      G_TYPE_FROM_INTERFACE (iface),
+      G_SIGNAL_RUN_LAST,
+      G_STRUCT_OFFSET (SnItemV0GenIface, new_status),
+      NULL,
+      NULL,
+      sn_item_v0_gen_signal_marshal_new_status,
+      G_TYPE_NONE,
+      1, G_TYPE_STRING);
 
   /**
    * SnItemV0Gen::new-icon-theme-path:
@@ -1034,15 +1336,16 @@ sn_item_v0_gen_default_init (SnItemV0GenIface *iface)
    *
    * On the service-side, this signal can be used with e.g. g_signal_emit_by_name() to make the object emit the D-Bus signal.
    */
-  g_signal_new ("new-icon-theme-path",
-    G_TYPE_FROM_INTERFACE (iface),
-    G_SIGNAL_RUN_LAST,
-    G_STRUCT_OFFSET (SnItemV0GenIface, new_icon_theme_path),
-    NULL,
-    NULL,
-    g_cclosure_marshal_generic,
-    G_TYPE_NONE,
-    1, G_TYPE_STRING);
+  SN__ITEM_V0_GEN_SIGNALS[SN__ITEM_V0_GEN_NEW_ICON_THEME_PATH] =
+    g_signal_new ("new-icon-theme-path",
+      G_TYPE_FROM_INTERFACE (iface),
+      G_SIGNAL_RUN_LAST,
+      G_STRUCT_OFFSET (SnItemV0GenIface, new_icon_theme_path),
+      NULL,
+      NULL,
+      sn_item_v0_gen_signal_marshal_new_icon_theme_path,
+      G_TYPE_NONE,
+      1, G_TYPE_STRING);
 
   /* GObject properties for D-Bus properties: */
   /**
@@ -1206,6 +1509,8 @@ sn_item_v0_gen_default_init (SnItemV0GenIface *iface)
 const gchar *
 sn_item_v0_gen_get_category (SnItemV0Gen *object)
 {
+  g_return_val_if_fail (SN_IS_ITEM_V0_GEN (object), NULL);
+
   return SN_ITEM_V0_GEN_GET_IFACE (object)->get_category (object);
 }
 
@@ -1257,6 +1562,8 @@ sn_item_v0_gen_set_category (SnItemV0Gen *object, const gchar *value)
 const gchar *
 sn_item_v0_gen_get_id (SnItemV0Gen *object)
 {
+  g_return_val_if_fail (SN_IS_ITEM_V0_GEN (object), NULL);
+
   return SN_ITEM_V0_GEN_GET_IFACE (object)->get_id (object);
 }
 
@@ -1308,6 +1615,8 @@ sn_item_v0_gen_set_id (SnItemV0Gen *object, const gchar *value)
 const gchar *
 sn_item_v0_gen_get_title (SnItemV0Gen *object)
 {
+  g_return_val_if_fail (SN_IS_ITEM_V0_GEN (object), NULL);
+
   return SN_ITEM_V0_GEN_GET_IFACE (object)->get_title (object);
 }
 
@@ -1359,6 +1668,8 @@ sn_item_v0_gen_set_title (SnItemV0Gen *object, const gchar *value)
 const gchar *
 sn_item_v0_gen_get_status (SnItemV0Gen *object)
 {
+  g_return_val_if_fail (SN_IS_ITEM_V0_GEN (object), NULL);
+
   return SN_ITEM_V0_GEN_GET_IFACE (object)->get_status (object);
 }
 
@@ -1408,6 +1719,8 @@ sn_item_v0_gen_set_status (SnItemV0Gen *object, const gchar *value)
 guint 
 sn_item_v0_gen_get_window_id (SnItemV0Gen *object)
 {
+  g_return_val_if_fail (SN_IS_ITEM_V0_GEN (object), 0);
+
   return SN_ITEM_V0_GEN_GET_IFACE (object)->get_window_id (object);
 }
 
@@ -1441,6 +1754,8 @@ sn_item_v0_gen_set_window_id (SnItemV0Gen *object, guint value)
 const gchar *
 sn_item_v0_gen_get_icon_name (SnItemV0Gen *object)
 {
+  g_return_val_if_fail (SN_IS_ITEM_V0_GEN (object), NULL);
+
   return SN_ITEM_V0_GEN_GET_IFACE (object)->get_icon_name (object);
 }
 
@@ -1492,6 +1807,8 @@ sn_item_v0_gen_set_icon_name (SnItemV0Gen *object, const gchar *value)
 GVariant *
 sn_item_v0_gen_get_icon_pixmap (SnItemV0Gen *object)
 {
+  g_return_val_if_fail (SN_IS_ITEM_V0_GEN (object), NULL);
+
   return SN_ITEM_V0_GEN_GET_IFACE (object)->get_icon_pixmap (object);
 }
 
@@ -1543,6 +1860,8 @@ sn_item_v0_gen_set_icon_pixmap (SnItemV0Gen *object, GVariant *value)
 const gchar *
 sn_item_v0_gen_get_overlay_icon_name (SnItemV0Gen *object)
 {
+  g_return_val_if_fail (SN_IS_ITEM_V0_GEN (object), NULL);
+
   return SN_ITEM_V0_GEN_GET_IFACE (object)->get_overlay_icon_name (object);
 }
 
@@ -1594,6 +1913,8 @@ sn_item_v0_gen_set_overlay_icon_name (SnItemV0Gen *object, const gchar *value)
 GVariant *
 sn_item_v0_gen_get_overlay_icon_pixmap (SnItemV0Gen *object)
 {
+  g_return_val_if_fail (SN_IS_ITEM_V0_GEN (object), NULL);
+
   return SN_ITEM_V0_GEN_GET_IFACE (object)->get_overlay_icon_pixmap (object);
 }
 
@@ -1645,6 +1966,8 @@ sn_item_v0_gen_set_overlay_icon_pixmap (SnItemV0Gen *object, GVariant *value)
 const gchar *
 sn_item_v0_gen_get_attention_icon_name (SnItemV0Gen *object)
 {
+  g_return_val_if_fail (SN_IS_ITEM_V0_GEN (object), NULL);
+
   return SN_ITEM_V0_GEN_GET_IFACE (object)->get_attention_icon_name (object);
 }
 
@@ -1696,6 +2019,8 @@ sn_item_v0_gen_set_attention_icon_name (SnItemV0Gen *object, const gchar *value)
 GVariant *
 sn_item_v0_gen_get_attention_icon_pixmap (SnItemV0Gen *object)
 {
+  g_return_val_if_fail (SN_IS_ITEM_V0_GEN (object), NULL);
+
   return SN_ITEM_V0_GEN_GET_IFACE (object)->get_attention_icon_pixmap (object);
 }
 
@@ -1747,6 +2072,8 @@ sn_item_v0_gen_set_attention_icon_pixmap (SnItemV0Gen *object, GVariant *value)
 const gchar *
 sn_item_v0_gen_get_attention_movie_name (SnItemV0Gen *object)
 {
+  g_return_val_if_fail (SN_IS_ITEM_V0_GEN (object), NULL);
+
   return SN_ITEM_V0_GEN_GET_IFACE (object)->get_attention_movie_name (object);
 }
 
@@ -1798,6 +2125,8 @@ sn_item_v0_gen_set_attention_movie_name (SnItemV0Gen *object, const gchar *value
 GVariant *
 sn_item_v0_gen_get_tool_tip (SnItemV0Gen *object)
 {
+  g_return_val_if_fail (SN_IS_ITEM_V0_GEN (object), NULL);
+
   return SN_ITEM_V0_GEN_GET_IFACE (object)->get_tool_tip (object);
 }
 
@@ -1849,6 +2178,8 @@ sn_item_v0_gen_set_tool_tip (SnItemV0Gen *object, GVariant *value)
 const gchar *
 sn_item_v0_gen_get_icon_theme_path (SnItemV0Gen *object)
 {
+  g_return_val_if_fail (SN_IS_ITEM_V0_GEN (object), NULL);
+
   return SN_ITEM_V0_GEN_GET_IFACE (object)->get_icon_theme_path (object);
 }
 
@@ -1900,6 +2231,8 @@ sn_item_v0_gen_set_icon_theme_path (SnItemV0Gen *object, const gchar *value)
 const gchar *
 sn_item_v0_gen_get_menu (SnItemV0Gen *object)
 {
+  g_return_val_if_fail (SN_IS_ITEM_V0_GEN (object), NULL);
+
   return SN_ITEM_V0_GEN_GET_IFACE (object)->get_menu (object);
 }
 
@@ -1949,6 +2282,8 @@ sn_item_v0_gen_set_menu (SnItemV0Gen *object, const gchar *value)
 gboolean 
 sn_item_v0_gen_get_item_is_menu (SnItemV0Gen *object)
 {
+  g_return_val_if_fail (SN_IS_ITEM_V0_GEN (object), FALSE);
+
   return SN_ITEM_V0_GEN_GET_IFACE (object)->get_item_is_menu (object);
 }
 
@@ -1977,7 +2312,7 @@ void
 sn_item_v0_gen_emit_new_title (
     SnItemV0Gen *object)
 {
-  g_signal_emit_by_name (object, "new-title");
+  g_signal_emit (object, SN__ITEM_V0_GEN_SIGNALS[SN__ITEM_V0_GEN_NEW_TITLE], 0);
 }
 
 /**
@@ -1990,7 +2325,7 @@ void
 sn_item_v0_gen_emit_new_icon (
     SnItemV0Gen *object)
 {
-  g_signal_emit_by_name (object, "new-icon");
+  g_signal_emit (object, SN__ITEM_V0_GEN_SIGNALS[SN__ITEM_V0_GEN_NEW_ICON], 0);
 }
 
 /**
@@ -2003,7 +2338,7 @@ void
 sn_item_v0_gen_emit_new_attention_icon (
     SnItemV0Gen *object)
 {
-  g_signal_emit_by_name (object, "new-attention-icon");
+  g_signal_emit (object, SN__ITEM_V0_GEN_SIGNALS[SN__ITEM_V0_GEN_NEW_ATTENTION_ICON], 0);
 }
 
 /**
@@ -2016,7 +2351,7 @@ void
 sn_item_v0_gen_emit_new_overlay_icon (
     SnItemV0Gen *object)
 {
-  g_signal_emit_by_name (object, "new-overlay-icon");
+  g_signal_emit (object, SN__ITEM_V0_GEN_SIGNALS[SN__ITEM_V0_GEN_NEW_OVERLAY_ICON], 0);
 }
 
 /**
@@ -2029,7 +2364,7 @@ void
 sn_item_v0_gen_emit_new_tool_tip (
     SnItemV0Gen *object)
 {
-  g_signal_emit_by_name (object, "new-tool-tip");
+  g_signal_emit (object, SN__ITEM_V0_GEN_SIGNALS[SN__ITEM_V0_GEN_NEW_TOOL_TIP], 0);
 }
 
 /**
@@ -2044,7 +2379,7 @@ sn_item_v0_gen_emit_new_status (
     SnItemV0Gen *object,
     const gchar *arg_status)
 {
-  g_signal_emit_by_name (object, "new-status", arg_status);
+  g_signal_emit (object, SN__ITEM_V0_GEN_SIGNALS[SN__ITEM_V0_GEN_NEW_STATUS], 0, arg_status);
 }
 
 /**
@@ -2059,7 +2394,7 @@ sn_item_v0_gen_emit_new_icon_theme_path (
     SnItemV0Gen *object,
     const gchar *arg_icon_theme_path)
 {
-  g_signal_emit_by_name (object, "new-icon-theme-path", arg_icon_theme_path);
+  g_signal_emit (object, SN__ITEM_V0_GEN_SIGNALS[SN__ITEM_V0_GEN_NEW_ICON_THEME_PATH], 0, arg_icon_theme_path);
 }
 
 /**
@@ -2949,7 +3284,7 @@ sn_item_v0_gen_proxy_get_item_is_menu (SnItemV0Gen *object)
 {
   SnItemV0GenProxy *proxy = SN_ITEM_V0_GEN_PROXY (object);
   GVariant *variant;
-  gboolean value = 0;
+  gboolean value = FALSE;
   variant = g_dbus_proxy_get_cached_property (G_DBUS_PROXY (proxy), "ItemIsMenu");
   if (variant != NULL)
     {
@@ -3379,7 +3714,11 @@ sn_item_v0_gen_skeleton_dbus_interface_get_properties (GDBusInterfaceSkeleton *_
 
   GVariantBuilder builder;
   guint n;
-  g_variant_builder_init (&builder, G_VARIANT_TYPE ("a{sv}"));
+#if GLIB_VERSION_MAX_ALLOWED >= GLIB_VERSION_2_84
+  g_variant_builder_init_static (&builder, G_VARIANT_TYPE ("a{sv}"));
+#else
+  g_variant_builder_init(&builder, G_VARIANT_TYPE ("a{sv}"));
+#endif
   if (_sn_item_v0_gen_interface_info.parent_struct.properties == NULL)
     goto out;
   for (n = 0; _sn_item_v0_gen_interface_info.parent_struct.properties[n] != NULL; n++)
@@ -3630,8 +3969,13 @@ _sn_item_v0_gen_emit_changed (gpointer user_data)
   guint num_changes;
 
   g_mutex_lock (&skeleton->priv->lock);
+#if GLIB_VERSION_MAX_ALLOWED >= GLIB_VERSION_2_84
+  g_variant_builder_init_static (&builder, G_VARIANT_TYPE ("a{sv}"));
+  g_variant_builder_init_static (&invalidated_builder, G_VARIANT_TYPE ("as"));
+#else
   g_variant_builder_init (&builder, G_VARIANT_TYPE ("a{sv}"));
   g_variant_builder_init (&invalidated_builder, G_VARIANT_TYPE ("as"));
+#endif
   for (l = skeleton->priv->changed_properties, num_changes = 0; l != NULL; l = l->next)
     {
       ChangedProperty *cp = l->data;
@@ -3785,7 +4129,7 @@ sn_item_v0_gen_skeleton_get_category (SnItemV0Gen *object)
   SnItemV0GenSkeleton *skeleton = SN_ITEM_V0_GEN_SKELETON (object);
   const gchar *value;
   g_mutex_lock (&skeleton->priv->lock);
-  value = g_value_get_string (&(skeleton->priv->properties[0]));
+  value = g_marshal_value_peek_string (&(skeleton->priv->properties[0]));
   g_mutex_unlock (&skeleton->priv->lock);
   return value;
 }
@@ -3796,7 +4140,7 @@ sn_item_v0_gen_skeleton_get_id (SnItemV0Gen *object)
   SnItemV0GenSkeleton *skeleton = SN_ITEM_V0_GEN_SKELETON (object);
   const gchar *value;
   g_mutex_lock (&skeleton->priv->lock);
-  value = g_value_get_string (&(skeleton->priv->properties[1]));
+  value = g_marshal_value_peek_string (&(skeleton->priv->properties[1]));
   g_mutex_unlock (&skeleton->priv->lock);
   return value;
 }
@@ -3807,7 +4151,7 @@ sn_item_v0_gen_skeleton_get_title (SnItemV0Gen *object)
   SnItemV0GenSkeleton *skeleton = SN_ITEM_V0_GEN_SKELETON (object);
   const gchar *value;
   g_mutex_lock (&skeleton->priv->lock);
-  value = g_value_get_string (&(skeleton->priv->properties[2]));
+  value = g_marshal_value_peek_string (&(skeleton->priv->properties[2]));
   g_mutex_unlock (&skeleton->priv->lock);
   return value;
 }
@@ -3818,7 +4162,7 @@ sn_item_v0_gen_skeleton_get_status (SnItemV0Gen *object)
   SnItemV0GenSkeleton *skeleton = SN_ITEM_V0_GEN_SKELETON (object);
   const gchar *value;
   g_mutex_lock (&skeleton->priv->lock);
-  value = g_value_get_string (&(skeleton->priv->properties[3]));
+  value = g_marshal_value_peek_string (&(skeleton->priv->properties[3]));
   g_mutex_unlock (&skeleton->priv->lock);
   return value;
 }
@@ -3829,7 +4173,7 @@ sn_item_v0_gen_skeleton_get_window_id (SnItemV0Gen *object)
   SnItemV0GenSkeleton *skeleton = SN_ITEM_V0_GEN_SKELETON (object);
   guint value;
   g_mutex_lock (&skeleton->priv->lock);
-  value = g_value_get_uint (&(skeleton->priv->properties[4]));
+  value = g_marshal_value_peek_uint (&(skeleton->priv->properties[4]));
   g_mutex_unlock (&skeleton->priv->lock);
   return value;
 }
@@ -3840,7 +4184,7 @@ sn_item_v0_gen_skeleton_get_icon_name (SnItemV0Gen *object)
   SnItemV0GenSkeleton *skeleton = SN_ITEM_V0_GEN_SKELETON (object);
   const gchar *value;
   g_mutex_lock (&skeleton->priv->lock);
-  value = g_value_get_string (&(skeleton->priv->properties[5]));
+  value = g_marshal_value_peek_string (&(skeleton->priv->properties[5]));
   g_mutex_unlock (&skeleton->priv->lock);
   return value;
 }
@@ -3851,7 +4195,7 @@ sn_item_v0_gen_skeleton_get_icon_pixmap (SnItemV0Gen *object)
   SnItemV0GenSkeleton *skeleton = SN_ITEM_V0_GEN_SKELETON (object);
   GVariant *value;
   g_mutex_lock (&skeleton->priv->lock);
-  value = g_value_get_variant (&(skeleton->priv->properties[6]));
+  value = g_marshal_value_peek_variant (&(skeleton->priv->properties[6]));
   g_mutex_unlock (&skeleton->priv->lock);
   return value;
 }
@@ -3862,7 +4206,7 @@ sn_item_v0_gen_skeleton_get_overlay_icon_name (SnItemV0Gen *object)
   SnItemV0GenSkeleton *skeleton = SN_ITEM_V0_GEN_SKELETON (object);
   const gchar *value;
   g_mutex_lock (&skeleton->priv->lock);
-  value = g_value_get_string (&(skeleton->priv->properties[7]));
+  value = g_marshal_value_peek_string (&(skeleton->priv->properties[7]));
   g_mutex_unlock (&skeleton->priv->lock);
   return value;
 }
@@ -3873,7 +4217,7 @@ sn_item_v0_gen_skeleton_get_overlay_icon_pixmap (SnItemV0Gen *object)
   SnItemV0GenSkeleton *skeleton = SN_ITEM_V0_GEN_SKELETON (object);
   GVariant *value;
   g_mutex_lock (&skeleton->priv->lock);
-  value = g_value_get_variant (&(skeleton->priv->properties[8]));
+  value = g_marshal_value_peek_variant (&(skeleton->priv->properties[8]));
   g_mutex_unlock (&skeleton->priv->lock);
   return value;
 }
@@ -3884,7 +4228,7 @@ sn_item_v0_gen_skeleton_get_attention_icon_name (SnItemV0Gen *object)
   SnItemV0GenSkeleton *skeleton = SN_ITEM_V0_GEN_SKELETON (object);
   const gchar *value;
   g_mutex_lock (&skeleton->priv->lock);
-  value = g_value_get_string (&(skeleton->priv->properties[9]));
+  value = g_marshal_value_peek_string (&(skeleton->priv->properties[9]));
   g_mutex_unlock (&skeleton->priv->lock);
   return value;
 }
@@ -3895,7 +4239,7 @@ sn_item_v0_gen_skeleton_get_attention_icon_pixmap (SnItemV0Gen *object)
   SnItemV0GenSkeleton *skeleton = SN_ITEM_V0_GEN_SKELETON (object);
   GVariant *value;
   g_mutex_lock (&skeleton->priv->lock);
-  value = g_value_get_variant (&(skeleton->priv->properties[10]));
+  value = g_marshal_value_peek_variant (&(skeleton->priv->properties[10]));
   g_mutex_unlock (&skeleton->priv->lock);
   return value;
 }
@@ -3906,7 +4250,7 @@ sn_item_v0_gen_skeleton_get_attention_movie_name (SnItemV0Gen *object)
   SnItemV0GenSkeleton *skeleton = SN_ITEM_V0_GEN_SKELETON (object);
   const gchar *value;
   g_mutex_lock (&skeleton->priv->lock);
-  value = g_value_get_string (&(skeleton->priv->properties[11]));
+  value = g_marshal_value_peek_string (&(skeleton->priv->properties[11]));
   g_mutex_unlock (&skeleton->priv->lock);
   return value;
 }
@@ -3917,7 +4261,7 @@ sn_item_v0_gen_skeleton_get_tool_tip (SnItemV0Gen *object)
   SnItemV0GenSkeleton *skeleton = SN_ITEM_V0_GEN_SKELETON (object);
   GVariant *value;
   g_mutex_lock (&skeleton->priv->lock);
-  value = g_value_get_variant (&(skeleton->priv->properties[12]));
+  value = g_marshal_value_peek_variant (&(skeleton->priv->properties[12]));
   g_mutex_unlock (&skeleton->priv->lock);
   return value;
 }
@@ -3928,7 +4272,7 @@ sn_item_v0_gen_skeleton_get_icon_theme_path (SnItemV0Gen *object)
   SnItemV0GenSkeleton *skeleton = SN_ITEM_V0_GEN_SKELETON (object);
   const gchar *value;
   g_mutex_lock (&skeleton->priv->lock);
-  value = g_value_get_string (&(skeleton->priv->properties[13]));
+  value = g_marshal_value_peek_string (&(skeleton->priv->properties[13]));
   g_mutex_unlock (&skeleton->priv->lock);
   return value;
 }
@@ -3939,7 +4283,7 @@ sn_item_v0_gen_skeleton_get_menu (SnItemV0Gen *object)
   SnItemV0GenSkeleton *skeleton = SN_ITEM_V0_GEN_SKELETON (object);
   const gchar *value;
   g_mutex_lock (&skeleton->priv->lock);
-  value = g_value_get_string (&(skeleton->priv->properties[14]));
+  value = g_marshal_value_peek_string (&(skeleton->priv->properties[14]));
   g_mutex_unlock (&skeleton->priv->lock);
   return value;
 }
@@ -3950,7 +4294,7 @@ sn_item_v0_gen_skeleton_get_item_is_menu (SnItemV0Gen *object)
   SnItemV0GenSkeleton *skeleton = SN_ITEM_V0_GEN_SKELETON (object);
   gboolean value;
   g_mutex_lock (&skeleton->priv->lock);
-  value = g_value_get_boolean (&(skeleton->priv->properties[15]));
+  value = g_marshal_value_peek_boolean (&(skeleton->priv->properties[15]));
   g_mutex_unlock (&skeleton->priv->lock);
   return value;
 }

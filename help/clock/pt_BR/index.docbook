@@ -280,8 +280,7 @@
 		  <varlistentry> 
 			 <term><guilabel>Mostra o clima</guilabel></term>
 			 <listitem> 
-			 <para lang="en">Select this option to display the current weather forecast at your location.
-			The weather will be displayed as an icon for sunny, cloudy, rain or more.</para> 
+			 <para>Selecione esta opção para exibir a previsão meteorológica atual para sua localidade. O clima será exibido como um ícone para ensolarado, chuva, nublado ou outros mais.</para> 
 			 </listitem> 
 		  </varlistentry>
 		  <varlistentry> 
@@ -360,7 +359,7 @@
 			 <para><guilabel>km/h</guilabel> (Quilômetros por hora)</para>
 			</listitem>
 			 <listitem>
-			 <para lang="en"><guilabel>m/s</guilabel> (meters per second)</para>
+			 <para><guilabel>m/s</guilabel> (metros por segundo)</para>
 			</listitem>
 			 <listitem>
 			 <para><guilabel>Padrão</guilabel> A exibição padrão para a sua região.</para>

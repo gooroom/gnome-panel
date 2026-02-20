@@ -17,6 +17,52 @@
 #  include <gio/gunixfdlist.h>
 #endif
 
+#ifdef G_ENABLE_DEBUG
+#define g_marshal_value_peek_boolean(v)  g_value_get_boolean (v)
+#define g_marshal_value_peek_char(v)     g_value_get_schar (v)
+#define g_marshal_value_peek_uchar(v)    g_value_get_uchar (v)
+#define g_marshal_value_peek_int(v)      g_value_get_int (v)
+#define g_marshal_value_peek_uint(v)     g_value_get_uint (v)
+#define g_marshal_value_peek_long(v)     g_value_get_long (v)
+#define g_marshal_value_peek_ulong(v)    g_value_get_ulong (v)
+#define g_marshal_value_peek_int64(v)    g_value_get_int64 (v)
+#define g_marshal_value_peek_uint64(v)   g_value_get_uint64 (v)
+#define g_marshal_value_peek_enum(v)     g_value_get_enum (v)
+#define g_marshal_value_peek_flags(v)    g_value_get_flags (v)
+#define g_marshal_value_peek_float(v)    g_value_get_float (v)
+#define g_marshal_value_peek_double(v)   g_value_get_double (v)
+#define g_marshal_value_peek_string(v)   (char*) g_value_get_string (v)
+#define g_marshal_value_peek_param(v)    g_value_get_param (v)
+#define g_marshal_value_peek_boxed(v)    g_value_get_boxed (v)
+#define g_marshal_value_peek_pointer(v)  g_value_get_pointer (v)
+#define g_marshal_value_peek_object(v)   g_value_get_object (v)
+#define g_marshal_value_peek_variant(v)  g_value_get_variant (v)
+#else /* !G_ENABLE_DEBUG */
+/* WARNING: This code accesses GValues directly, which is UNSUPPORTED API.
+ *          Do not access GValues directly in your code. Instead, use the
+ *          g_value_get_*() functions
+ */
+#define g_marshal_value_peek_boolean(v)  (v)->data[0].v_int
+#define g_marshal_value_peek_char(v)     (v)->data[0].v_int
+#define g_marshal_value_peek_uchar(v)    (v)->data[0].v_uint
+#define g_marshal_value_peek_int(v)      (v)->data[0].v_int
+#define g_marshal_value_peek_uint(v)     (v)->data[0].v_uint
+#define g_marshal_value_peek_long(v)     (v)->data[0].v_long
+#define g_marshal_value_peek_ulong(v)    (v)->data[0].v_ulong
+#define g_marshal_value_peek_int64(v)    (v)->data[0].v_int64
+#define g_marshal_value_peek_uint64(v)   (v)->data[0].v_uint64
+#define g_marshal_value_peek_enum(v)     (v)->data[0].v_long
+#define g_marshal_value_peek_flags(v)    (v)->data[0].v_ulong
+#define g_marshal_value_peek_float(v)    (v)->data[0].v_float
+#define g_marshal_value_peek_double(v)   (v)->data[0].v_double
+#define g_marshal_value_peek_string(v)   (v)->data[0].v_pointer
+#define g_marshal_value_peek_param(v)    (v)->data[0].v_pointer
+#define g_marshal_value_peek_boxed(v)    (v)->data[0].v_pointer
+#define g_marshal_value_peek_pointer(v)  (v)->data[0].v_pointer
+#define g_marshal_value_peek_object(v)   (v)->data[0].v_pointer
+#define g_marshal_value_peek_variant(v)  (v)->data[0].v_pointer
+#endif /* !G_ENABLE_DEBUG */
+
 typedef struct
 {
   GDBusArgInfo parent_struct;
@@ -151,6 +197,410 @@ _g_value_equal (const GValue *a, const GValue *b)
   return ret;
 }
 
+static void
+_g_dbus_codegen_marshal_VOID__VARIANT_VARIANT (
+    GClosure     *closure,
+    GValue       *return_value G_GNUC_UNUSED,
+    unsigned int  n_param_values,
+    const GValue *param_values,
+    void         *invocation_hint G_GNUC_UNUSED,
+    void         *marshal_data)
+{
+  typedef void (*_GDbusCodegenMarshalVoid_VariantVariantFunc)
+       (void *data1,
+        GVariant *arg_updatedProps,
+        GVariant *arg_removedProps,
+        void *data2);
+  _GDbusCodegenMarshalVoid_VariantVariantFunc callback;
+  GCClosure *cc = (GCClosure*) closure;
+  void *data1, *data2;
+
+  g_return_if_fail (n_param_values == 3);
+
+  if (G_CCLOSURE_SWAP_DATA (closure))
+    {
+      data1 = closure->data;
+      data2 = g_value_peek_pointer (param_values + 0);
+    }
+  else
+    {
+      data1 = g_value_peek_pointer (param_values + 0);
+      data2 = closure->data;
+    }
+
+  callback = (_GDbusCodegenMarshalVoid_VariantVariantFunc)
+    (marshal_data ? marshal_data : cc->callback);
+
+  callback (data1,
+            g_marshal_value_peek_variant (param_values + 1),
+            g_marshal_value_peek_variant (param_values + 2),
+            data2);
+}
+
+static void
+_g_dbus_codegen_marshal_VOID__UINT_INT (
+    GClosure     *closure,
+    GValue       *return_value G_GNUC_UNUSED,
+    unsigned int  n_param_values,
+    const GValue *param_values,
+    void         *invocation_hint G_GNUC_UNUSED,
+    void         *marshal_data)
+{
+  typedef void (*_GDbusCodegenMarshalVoid_UintIntFunc)
+       (void *data1,
+        guint arg_revision,
+        gint arg_parent,
+        void *data2);
+  _GDbusCodegenMarshalVoid_UintIntFunc callback;
+  GCClosure *cc = (GCClosure*) closure;
+  void *data1, *data2;
+
+  g_return_if_fail (n_param_values == 3);
+
+  if (G_CCLOSURE_SWAP_DATA (closure))
+    {
+      data1 = closure->data;
+      data2 = g_value_peek_pointer (param_values + 0);
+    }
+  else
+    {
+      data1 = g_value_peek_pointer (param_values + 0);
+      data2 = closure->data;
+    }
+
+  callback = (_GDbusCodegenMarshalVoid_UintIntFunc)
+    (marshal_data ? marshal_data : cc->callback);
+
+  callback (data1,
+            g_marshal_value_peek_uint (param_values + 1),
+            g_marshal_value_peek_int (param_values + 2),
+            data2);
+}
+
+static void
+_g_dbus_codegen_marshal_VOID__INT_UINT (
+    GClosure     *closure,
+    GValue       *return_value G_GNUC_UNUSED,
+    unsigned int  n_param_values,
+    const GValue *param_values,
+    void         *invocation_hint G_GNUC_UNUSED,
+    void         *marshal_data)
+{
+  typedef void (*_GDbusCodegenMarshalVoid_IntUintFunc)
+       (void *data1,
+        gint arg_id,
+        guint arg_timestamp,
+        void *data2);
+  _GDbusCodegenMarshalVoid_IntUintFunc callback;
+  GCClosure *cc = (GCClosure*) closure;
+  void *data1, *data2;
+
+  g_return_if_fail (n_param_values == 3);
+
+  if (G_CCLOSURE_SWAP_DATA (closure))
+    {
+      data1 = closure->data;
+      data2 = g_value_peek_pointer (param_values + 0);
+    }
+  else
+    {
+      data1 = g_value_peek_pointer (param_values + 0);
+      data2 = closure->data;
+    }
+
+  callback = (_GDbusCodegenMarshalVoid_IntUintFunc)
+    (marshal_data ? marshal_data : cc->callback);
+
+  callback (data1,
+            g_marshal_value_peek_int (param_values + 1),
+            g_marshal_value_peek_uint (param_values + 2),
+            data2);
+}
+
+static void
+_g_dbus_codegen_marshal_BOOLEAN__OBJECT_INT_INT_BOXED (
+    GClosure     *closure,
+    GValue       *return_value,
+    unsigned int  n_param_values,
+    const GValue *param_values,
+    void         *invocation_hint G_GNUC_UNUSED,
+    void         *marshal_data)
+{
+  typedef gboolean (*_GDbusCodegenMarshalBoolean_ObjectIntIntBoxedFunc)
+       (void *data1,
+        GDBusMethodInvocation *arg_method_invocation,
+        gint arg_parentId,
+        gint arg_recursionDepth,
+        const gchar *const *arg_propertyNames,
+        void *data2);
+  _GDbusCodegenMarshalBoolean_ObjectIntIntBoxedFunc callback;
+  GCClosure *cc = (GCClosure*) closure;
+  void *data1, *data2;
+  gboolean v_return;
+
+  g_return_if_fail (return_value != NULL);
+  g_return_if_fail (n_param_values == 5);
+
+  if (G_CCLOSURE_SWAP_DATA (closure))
+    {
+      data1 = closure->data;
+      data2 = g_value_peek_pointer (param_values + 0);
+    }
+  else
+    {
+      data1 = g_value_peek_pointer (param_values + 0);
+      data2 = closure->data;
+    }
+
+  callback = (_GDbusCodegenMarshalBoolean_ObjectIntIntBoxedFunc)
+    (marshal_data ? marshal_data : cc->callback);
+
+  v_return =
+    callback (data1,
+              g_marshal_value_peek_object (param_values + 1),
+              g_marshal_value_peek_int (param_values + 2),
+              g_marshal_value_peek_int (param_values + 3),
+              g_marshal_value_peek_boxed (param_values + 4),
+              data2);
+
+  g_value_set_boolean (return_value, v_return);
+}
+
+static void
+_g_dbus_codegen_marshal_BOOLEAN__OBJECT_VARIANT_BOXED (
+    GClosure     *closure,
+    GValue       *return_value,
+    unsigned int  n_param_values,
+    const GValue *param_values,
+    void         *invocation_hint G_GNUC_UNUSED,
+    void         *marshal_data)
+{
+  typedef gboolean (*_GDbusCodegenMarshalBoolean_ObjectVariantBoxedFunc)
+       (void *data1,
+        GDBusMethodInvocation *arg_method_invocation,
+        GVariant *arg_ids,
+        const gchar *const *arg_propertyNames,
+        void *data2);
+  _GDbusCodegenMarshalBoolean_ObjectVariantBoxedFunc callback;
+  GCClosure *cc = (GCClosure*) closure;
+  void *data1, *data2;
+  gboolean v_return;
+
+  g_return_if_fail (return_value != NULL);
+  g_return_if_fail (n_param_values == 4);
+
+  if (G_CCLOSURE_SWAP_DATA (closure))
+    {
+      data1 = closure->data;
+      data2 = g_value_peek_pointer (param_values + 0);
+    }
+  else
+    {
+      data1 = g_value_peek_pointer (param_values + 0);
+      data2 = closure->data;
+    }
+
+  callback = (_GDbusCodegenMarshalBoolean_ObjectVariantBoxedFunc)
+    (marshal_data ? marshal_data : cc->callback);
+
+  v_return =
+    callback (data1,
+              g_marshal_value_peek_object (param_values + 1),
+              g_marshal_value_peek_variant (param_values + 2),
+              g_marshal_value_peek_boxed (param_values + 3),
+              data2);
+
+  g_value_set_boolean (return_value, v_return);
+}
+
+static void
+_g_dbus_codegen_marshal_BOOLEAN__OBJECT_INT_STRING (
+    GClosure     *closure,
+    GValue       *return_value,
+    unsigned int  n_param_values,
+    const GValue *param_values,
+    void         *invocation_hint G_GNUC_UNUSED,
+    void         *marshal_data)
+{
+  typedef gboolean (*_GDbusCodegenMarshalBoolean_ObjectIntStringFunc)
+       (void *data1,
+        GDBusMethodInvocation *arg_method_invocation,
+        gint arg_id,
+        const gchar *arg_name,
+        void *data2);
+  _GDbusCodegenMarshalBoolean_ObjectIntStringFunc callback;
+  GCClosure *cc = (GCClosure*) closure;
+  void *data1, *data2;
+  gboolean v_return;
+
+  g_return_if_fail (return_value != NULL);
+  g_return_if_fail (n_param_values == 4);
+
+  if (G_CCLOSURE_SWAP_DATA (closure))
+    {
+      data1 = closure->data;
+      data2 = g_value_peek_pointer (param_values + 0);
+    }
+  else
+    {
+      data1 = g_value_peek_pointer (param_values + 0);
+      data2 = closure->data;
+    }
+
+  callback = (_GDbusCodegenMarshalBoolean_ObjectIntStringFunc)
+    (marshal_data ? marshal_data : cc->callback);
+
+  v_return =
+    callback (data1,
+              g_marshal_value_peek_object (param_values + 1),
+              g_marshal_value_peek_int (param_values + 2),
+              g_marshal_value_peek_string (param_values + 3),
+              data2);
+
+  g_value_set_boolean (return_value, v_return);
+}
+
+static void
+_g_dbus_codegen_marshal_BOOLEAN__OBJECT_INT_STRING_VARIANT_UINT (
+    GClosure     *closure,
+    GValue       *return_value,
+    unsigned int  n_param_values,
+    const GValue *param_values,
+    void         *invocation_hint G_GNUC_UNUSED,
+    void         *marshal_data)
+{
+  typedef gboolean (*_GDbusCodegenMarshalBoolean_ObjectIntStringVariantUintFunc)
+       (void *data1,
+        GDBusMethodInvocation *arg_method_invocation,
+        gint arg_id,
+        const gchar *arg_eventId,
+        GVariant *arg_data,
+        guint arg_timestamp,
+        void *data2);
+  _GDbusCodegenMarshalBoolean_ObjectIntStringVariantUintFunc callback;
+  GCClosure *cc = (GCClosure*) closure;
+  void *data1, *data2;
+  gboolean v_return;
+
+  g_return_if_fail (return_value != NULL);
+  g_return_if_fail (n_param_values == 6);
+
+  if (G_CCLOSURE_SWAP_DATA (closure))
+    {
+      data1 = closure->data;
+      data2 = g_value_peek_pointer (param_values + 0);
+    }
+  else
+    {
+      data1 = g_value_peek_pointer (param_values + 0);
+      data2 = closure->data;
+    }
+
+  callback = (_GDbusCodegenMarshalBoolean_ObjectIntStringVariantUintFunc)
+    (marshal_data ? marshal_data : cc->callback);
+
+  v_return =
+    callback (data1,
+              g_marshal_value_peek_object (param_values + 1),
+              g_marshal_value_peek_int (param_values + 2),
+              g_marshal_value_peek_string (param_values + 3),
+              g_marshal_value_peek_variant (param_values + 4),
+              g_marshal_value_peek_uint (param_values + 5),
+              data2);
+
+  g_value_set_boolean (return_value, v_return);
+}
+
+static void
+_g_dbus_codegen_marshal_BOOLEAN__OBJECT_VARIANT (
+    GClosure     *closure,
+    GValue       *return_value,
+    unsigned int  n_param_values,
+    const GValue *param_values,
+    void         *invocation_hint G_GNUC_UNUSED,
+    void         *marshal_data)
+{
+  typedef gboolean (*_GDbusCodegenMarshalBoolean_ObjectVariantFunc)
+       (void *data1,
+        GDBusMethodInvocation *arg_method_invocation,
+        GVariant *arg_events,
+        void *data2);
+  _GDbusCodegenMarshalBoolean_ObjectVariantFunc callback;
+  GCClosure *cc = (GCClosure*) closure;
+  void *data1, *data2;
+  gboolean v_return;
+
+  g_return_if_fail (return_value != NULL);
+  g_return_if_fail (n_param_values == 3);
+
+  if (G_CCLOSURE_SWAP_DATA (closure))
+    {
+      data1 = closure->data;
+      data2 = g_value_peek_pointer (param_values + 0);
+    }
+  else
+    {
+      data1 = g_value_peek_pointer (param_values + 0);
+      data2 = closure->data;
+    }
+
+  callback = (_GDbusCodegenMarshalBoolean_ObjectVariantFunc)
+    (marshal_data ? marshal_data : cc->callback);
+
+  v_return =
+    callback (data1,
+              g_marshal_value_peek_object (param_values + 1),
+              g_marshal_value_peek_variant (param_values + 2),
+              data2);
+
+  g_value_set_boolean (return_value, v_return);
+}
+
+static void
+_g_dbus_codegen_marshal_BOOLEAN__OBJECT_INT (
+    GClosure     *closure,
+    GValue       *return_value,
+    unsigned int  n_param_values,
+    const GValue *param_values,
+    void         *invocation_hint G_GNUC_UNUSED,
+    void         *marshal_data)
+{
+  typedef gboolean (*_GDbusCodegenMarshalBoolean_ObjectIntFunc)
+       (void *data1,
+        GDBusMethodInvocation *arg_method_invocation,
+        gint arg_id,
+        void *data2);
+  _GDbusCodegenMarshalBoolean_ObjectIntFunc callback;
+  GCClosure *cc = (GCClosure*) closure;
+  void *data1, *data2;
+  gboolean v_return;
+
+  g_return_if_fail (return_value != NULL);
+  g_return_if_fail (n_param_values == 3);
+
+  if (G_CCLOSURE_SWAP_DATA (closure))
+    {
+      data1 = closure->data;
+      data2 = g_value_peek_pointer (param_values + 0);
+    }
+  else
+    {
+      data1 = g_value_peek_pointer (param_values + 0);
+      data2 = closure->data;
+    }
+
+  callback = (_GDbusCodegenMarshalBoolean_ObjectIntFunc)
+    (marshal_data ? marshal_data : cc->callback);
+
+  v_return =
+    callback (data1,
+              g_marshal_value_peek_object (param_values + 1),
+              g_marshal_value_peek_int (param_values + 2),
+              data2);
+
+  g_value_set_boolean (return_value, v_return);
+}
+
 /* ------------------------------------------------------------------------
  * Code for interface com.canonical.dbusmenu
  * ------------------------------------------------------------------------
@@ -163,6 +613,15 @@ _g_value_equal (const GValue *a, const GValue *b)
  *
  * This section contains code for working with the <link linkend="gdbus-interface-com-canonical-dbusmenu.top_of_page">com.canonical.dbusmenu</link> D-Bus interface in C.
  */
+
+enum
+{
+  SN__DBUS_MENU_GEN_ITEMS_PROPERTIES_UPDATED,
+  SN__DBUS_MENU_GEN_LAYOUT_UPDATED,
+  SN__DBUS_MENU_GEN_ITEM_ACTIVATION_REQUESTED,
+};
+
+static unsigned SN__DBUS_MENU_GEN_SIGNALS[3] = { 0 };
 
 /* ---- Introspection data for com.canonical.dbusmenu ---- */
 
@@ -839,6 +1298,136 @@ sn_dbus_menu_gen_override_properties (GObjectClass *klass, guint property_id_beg
 }
 
 
+inline static void
+sn_dbus_menu_gen_signal_marshal_items_properties_updated (
+    GClosure     *closure,
+    GValue       *return_value,
+    unsigned int  n_param_values,
+    const GValue *param_values,
+    void         *invocation_hint,
+    void         *marshal_data)
+{
+  _g_dbus_codegen_marshal_VOID__VARIANT_VARIANT (closure,
+    return_value, n_param_values, param_values, invocation_hint, marshal_data);
+}
+
+inline static void
+sn_dbus_menu_gen_signal_marshal_layout_updated (
+    GClosure     *closure,
+    GValue       *return_value,
+    unsigned int  n_param_values,
+    const GValue *param_values,
+    void         *invocation_hint,
+    void         *marshal_data)
+{
+  _g_dbus_codegen_marshal_VOID__UINT_INT (closure,
+    return_value, n_param_values, param_values, invocation_hint, marshal_data);
+}
+
+inline static void
+sn_dbus_menu_gen_signal_marshal_item_activation_requested (
+    GClosure     *closure,
+    GValue       *return_value,
+    unsigned int  n_param_values,
+    const GValue *param_values,
+    void         *invocation_hint,
+    void         *marshal_data)
+{
+  _g_dbus_codegen_marshal_VOID__INT_UINT (closure,
+    return_value, n_param_values, param_values, invocation_hint, marshal_data);
+}
+
+inline static void
+sn_dbus_menu_gen_method_marshal_get_layout (
+    GClosure     *closure,
+    GValue       *return_value,
+    unsigned int  n_param_values,
+    const GValue *param_values,
+    void         *invocation_hint,
+    void         *marshal_data)
+{
+  _g_dbus_codegen_marshal_BOOLEAN__OBJECT_INT_INT_BOXED (closure,
+    return_value, n_param_values, param_values, invocation_hint, marshal_data);
+}
+
+inline static void
+sn_dbus_menu_gen_method_marshal_get_group_properties (
+    GClosure     *closure,
+    GValue       *return_value,
+    unsigned int  n_param_values,
+    const GValue *param_values,
+    void         *invocation_hint,
+    void         *marshal_data)
+{
+  _g_dbus_codegen_marshal_BOOLEAN__OBJECT_VARIANT_BOXED (closure,
+    return_value, n_param_values, param_values, invocation_hint, marshal_data);
+}
+
+inline static void
+sn_dbus_menu_gen_method_marshal_get_property (
+    GClosure     *closure,
+    GValue       *return_value,
+    unsigned int  n_param_values,
+    const GValue *param_values,
+    void         *invocation_hint,
+    void         *marshal_data)
+{
+  _g_dbus_codegen_marshal_BOOLEAN__OBJECT_INT_STRING (closure,
+    return_value, n_param_values, param_values, invocation_hint, marshal_data);
+}
+
+inline static void
+sn_dbus_menu_gen_method_marshal_event (
+    GClosure     *closure,
+    GValue       *return_value,
+    unsigned int  n_param_values,
+    const GValue *param_values,
+    void         *invocation_hint,
+    void         *marshal_data)
+{
+  _g_dbus_codegen_marshal_BOOLEAN__OBJECT_INT_STRING_VARIANT_UINT (closure,
+    return_value, n_param_values, param_values, invocation_hint, marshal_data);
+}
+
+inline static void
+sn_dbus_menu_gen_method_marshal_event_group (
+    GClosure     *closure,
+    GValue       *return_value,
+    unsigned int  n_param_values,
+    const GValue *param_values,
+    void         *invocation_hint,
+    void         *marshal_data)
+{
+  _g_dbus_codegen_marshal_BOOLEAN__OBJECT_VARIANT (closure,
+    return_value, n_param_values, param_values, invocation_hint, marshal_data);
+}
+
+inline static void
+sn_dbus_menu_gen_method_marshal_about_to_show (
+    GClosure     *closure,
+    GValue       *return_value,
+    unsigned int  n_param_values,
+    const GValue *param_values,
+    void         *invocation_hint,
+    void         *marshal_data)
+{
+  _g_dbus_codegen_marshal_BOOLEAN__OBJECT_INT (closure,
+    return_value, n_param_values, param_values, invocation_hint, marshal_data);
+}
+
+inline static void
+sn_dbus_menu_gen_method_marshal_about_to_show_group (
+    GClosure     *closure,
+    GValue       *return_value,
+    unsigned int  n_param_values,
+    const GValue *param_values,
+    void         *invocation_hint,
+    void         *marshal_data)
+{
+  _g_dbus_codegen_marshal_BOOLEAN__OBJECT_VARIANT (closure,
+    return_value, n_param_values, param_values, invocation_hint, marshal_data);
+}
+
 
 /**
  * SnDBusMenuGen:
@@ -894,7 +1483,7 @@ sn_dbus_menu_gen_default_init (SnDBusMenuGenIface *iface)
     G_STRUCT_OFFSET (SnDBusMenuGenIface, handle_get_layout),
     g_signal_accumulator_true_handled,
     NULL,
-    g_cclosure_marshal_generic,
+      sn_dbus_menu_gen_method_marshal_get_layout,
     G_TYPE_BOOLEAN,
     4,
     G_TYPE_DBUS_METHOD_INVOCATION, G_TYPE_INT, G_TYPE_INT, G_TYPE_STRV);
@@ -918,7 +1507,7 @@ sn_dbus_menu_gen_default_init (SnDBusMenuGenIface *iface)
     G_STRUCT_OFFSET (SnDBusMenuGenIface, handle_get_group_properties),
     g_signal_accumulator_true_handled,
     NULL,
-    g_cclosure_marshal_generic,
+      sn_dbus_menu_gen_method_marshal_get_group_properties,
     G_TYPE_BOOLEAN,
     3,
     G_TYPE_DBUS_METHOD_INVOCATION, G_TYPE_VARIANT, G_TYPE_STRV);
@@ -942,7 +1531,7 @@ sn_dbus_menu_gen_default_init (SnDBusMenuGenIface *iface)
     G_STRUCT_OFFSET (SnDBusMenuGenIface, handle_get_property),
     g_signal_accumulator_true_handled,
     NULL,
-    g_cclosure_marshal_generic,
+      sn_dbus_menu_gen_method_marshal_get_property,
     G_TYPE_BOOLEAN,
     3,
     G_TYPE_DBUS_METHOD_INVOCATION, G_TYPE_INT, G_TYPE_STRING);
@@ -968,7 +1557,7 @@ sn_dbus_menu_gen_default_init (SnDBusMenuGenIface *iface)
     G_STRUCT_OFFSET (SnDBusMenuGenIface, handle_event),
     g_signal_accumulator_true_handled,
     NULL,
-    g_cclosure_marshal_generic,
+      sn_dbus_menu_gen_method_marshal_event,
     G_TYPE_BOOLEAN,
     5,
     G_TYPE_DBUS_METHOD_INVOCATION, G_TYPE_INT, G_TYPE_STRING, G_TYPE_VARIANT, G_TYPE_UINT);
@@ -991,7 +1580,7 @@ sn_dbus_menu_gen_default_init (SnDBusMenuGenIface *iface)
     G_STRUCT_OFFSET (SnDBusMenuGenIface, handle_event_group),
     g_signal_accumulator_true_handled,
     NULL,
-    g_cclosure_marshal_generic,
+      sn_dbus_menu_gen_method_marshal_event_group,
     G_TYPE_BOOLEAN,
     2,
     G_TYPE_DBUS_METHOD_INVOCATION, G_TYPE_VARIANT);
@@ -1014,7 +1603,7 @@ sn_dbus_menu_gen_default_init (SnDBusMenuGenIface *iface)
     G_STRUCT_OFFSET (SnDBusMenuGenIface, handle_about_to_show),
     g_signal_accumulator_true_handled,
     NULL,
-    g_cclosure_marshal_generic,
+      sn_dbus_menu_gen_method_marshal_about_to_show,
     G_TYPE_BOOLEAN,
     2,
     G_TYPE_DBUS_METHOD_INVOCATION, G_TYPE_INT);
@@ -1037,7 +1626,7 @@ sn_dbus_menu_gen_default_init (SnDBusMenuGenIface *iface)
     G_STRUCT_OFFSET (SnDBusMenuGenIface, handle_about_to_show_group),
     g_signal_accumulator_true_handled,
     NULL,
-    g_cclosure_marshal_generic,
+      sn_dbus_menu_gen_method_marshal_about_to_show_group,
     G_TYPE_BOOLEAN,
     2,
     G_TYPE_DBUS_METHOD_INVOCATION, G_TYPE_VARIANT);
@@ -1053,15 +1642,16 @@ sn_dbus_menu_gen_default_init (SnDBusMenuGenIface *iface)
    *
    * On the service-side, this signal can be used with e.g. g_signal_emit_by_name() to make the object emit the D-Bus signal.
    */
-  g_signal_new ("items-properties-updated",
-    G_TYPE_FROM_INTERFACE (iface),
-    G_SIGNAL_RUN_LAST,
-    G_STRUCT_OFFSET (SnDBusMenuGenIface, items_properties_updated),
-    NULL,
-    NULL,
-    g_cclosure_marshal_generic,
-    G_TYPE_NONE,
-    2, G_TYPE_VARIANT, G_TYPE_VARIANT);
+  SN__DBUS_MENU_GEN_SIGNALS[SN__DBUS_MENU_GEN_ITEMS_PROPERTIES_UPDATED] =
+    g_signal_new ("items-properties-updated",
+      G_TYPE_FROM_INTERFACE (iface),
+      G_SIGNAL_RUN_LAST,
+      G_STRUCT_OFFSET (SnDBusMenuGenIface, items_properties_updated),
+      NULL,
+      NULL,
+      sn_dbus_menu_gen_signal_marshal_items_properties_updated,
+      G_TYPE_NONE,
+      2, G_TYPE_VARIANT, G_TYPE_VARIANT);
 
   /**
    * SnDBusMenuGen::layout-updated:
@@ -1073,15 +1663,16 @@ sn_dbus_menu_gen_default_init (SnDBusMenuGenIface *iface)
    *
    * On the service-side, this signal can be used with e.g. g_signal_emit_by_name() to make the object emit the D-Bus signal.
    */
-  g_signal_new ("layout-updated",
-    G_TYPE_FROM_INTERFACE (iface),
-    G_SIGNAL_RUN_LAST,
-    G_STRUCT_OFFSET (SnDBusMenuGenIface, layout_updated),
-    NULL,
-    NULL,
-    g_cclosure_marshal_generic,
-    G_TYPE_NONE,
-    2, G_TYPE_UINT, G_TYPE_INT);
+  SN__DBUS_MENU_GEN_SIGNALS[SN__DBUS_MENU_GEN_LAYOUT_UPDATED] =
+    g_signal_new ("layout-updated",
+      G_TYPE_FROM_INTERFACE (iface),
+      G_SIGNAL_RUN_LAST,
+      G_STRUCT_OFFSET (SnDBusMenuGenIface, layout_updated),
+      NULL,
+      NULL,
+      sn_dbus_menu_gen_signal_marshal_layout_updated,
+      G_TYPE_NONE,
+      2, G_TYPE_UINT, G_TYPE_INT);
 
   /**
    * SnDBusMenuGen::item-activation-requested:
@@ -1093,15 +1684,16 @@ sn_dbus_menu_gen_default_init (SnDBusMenuGenIface *iface)
    *
    * On the service-side, this signal can be used with e.g. g_signal_emit_by_name() to make the object emit the D-Bus signal.
    */
-  g_signal_new ("item-activation-requested",
-    G_TYPE_FROM_INTERFACE (iface),
-    G_SIGNAL_RUN_LAST,
-    G_STRUCT_OFFSET (SnDBusMenuGenIface, item_activation_requested),
-    NULL,
-    NULL,
-    g_cclosure_marshal_generic,
-    G_TYPE_NONE,
-    2, G_TYPE_INT, G_TYPE_UINT);
+  SN__DBUS_MENU_GEN_SIGNALS[SN__DBUS_MENU_GEN_ITEM_ACTIVATION_REQUESTED] =
+    g_signal_new ("item-activation-requested",
+      G_TYPE_FROM_INTERFACE (iface),
+      G_SIGNAL_RUN_LAST,
+      G_STRUCT_OFFSET (SnDBusMenuGenIface, item_activation_requested),
+      NULL,
+      NULL,
+      sn_dbus_menu_gen_signal_marshal_item_activation_requested,
+      G_TYPE_NONE,
+      2, G_TYPE_INT, G_TYPE_UINT);
 
   /* GObject properties for D-Bus properties: */
   /**
@@ -1155,6 +1747,8 @@ sn_dbus_menu_gen_default_init (SnDBusMenuGenIface *iface)
 guint 
 sn_dbus_menu_gen_get_version (SnDBusMenuGen *object)
 {
+  g_return_val_if_fail (SN_IS_DBUS_MENU_GEN (object), 0);
+
   return SN_DBUS_MENU_GEN_GET_IFACE (object)->get_version (object);
 }
 
@@ -1188,6 +1782,8 @@ sn_dbus_menu_gen_set_version (SnDBusMenuGen *object, guint value)
 const gchar *
 sn_dbus_menu_gen_get_text_direction (SnDBusMenuGen *object)
 {
+  g_return_val_if_fail (SN_IS_DBUS_MENU_GEN (object), NULL);
+
   return SN_DBUS_MENU_GEN_GET_IFACE (object)->get_text_direction (object);
 }
 
@@ -1239,6 +1835,8 @@ sn_dbus_menu_gen_set_text_direction (SnDBusMenuGen *object, const gchar *value)
 const gchar *
 sn_dbus_menu_gen_get_status (SnDBusMenuGen *object)
 {
+  g_return_val_if_fail (SN_IS_DBUS_MENU_GEN (object), NULL);
+
   return SN_DBUS_MENU_GEN_GET_IFACE (object)->get_status (object);
 }
 
@@ -1290,6 +1888,8 @@ sn_dbus_menu_gen_set_status (SnDBusMenuGen *object, const gchar *value)
 const gchar *const *
 sn_dbus_menu_gen_get_icon_theme_path (SnDBusMenuGen *object)
 {
+  g_return_val_if_fail (SN_IS_DBUS_MENU_GEN (object), NULL);
+
   return SN_DBUS_MENU_GEN_GET_IFACE (object)->get_icon_theme_path (object);
 }
 
@@ -1340,7 +1940,7 @@ sn_dbus_menu_gen_emit_items_properties_updated (
     GVariant *arg_updatedProps,
     GVariant *arg_removedProps)
 {
-  g_signal_emit_by_name (object, "items-properties-updated", arg_updatedProps, arg_removedProps);
+  g_signal_emit (object, SN__DBUS_MENU_GEN_SIGNALS[SN__DBUS_MENU_GEN_ITEMS_PROPERTIES_UPDATED], 0, arg_updatedProps, arg_removedProps);
 }
 
 /**
@@ -1357,7 +1957,7 @@ sn_dbus_menu_gen_emit_layout_updated (
     guint arg_revision,
     gint arg_parent)
 {
-  g_signal_emit_by_name (object, "layout-updated", arg_revision, arg_parent);
+  g_signal_emit (object, SN__DBUS_MENU_GEN_SIGNALS[SN__DBUS_MENU_GEN_LAYOUT_UPDATED], 0, arg_revision, arg_parent);
 }
 
 /**
@@ -1374,7 +1974,7 @@ sn_dbus_menu_gen_emit_item_activation_requested (
     gint arg_id,
     guint arg_timestamp)
 {
-  g_signal_emit_by_name (object, "item-activation-requested", arg_id, arg_timestamp);
+  g_signal_emit (object, SN__DBUS_MENU_GEN_SIGNALS[SN__DBUS_MENU_GEN_ITEM_ACTIVATION_REQUESTED], 0, arg_id, arg_timestamp);
 }
 
 /**
@@ -2952,7 +3552,11 @@ sn_dbus_menu_gen_skeleton_dbus_interface_get_properties (GDBusInterfaceSkeleton 
 
   GVariantBuilder builder;
   guint n;
-  g_variant_builder_init (&builder, G_VARIANT_TYPE ("a{sv}"));
+#if GLIB_VERSION_MAX_ALLOWED >= GLIB_VERSION_2_84
+  g_variant_builder_init_static (&builder, G_VARIANT_TYPE ("a{sv}"));
+#else
+  g_variant_builder_init(&builder, G_VARIANT_TYPE ("a{sv}"));
+#endif
   if (_sn_dbus_menu_gen_interface_info.parent_struct.properties == NULL)
     goto out;
   for (n = 0; _sn_dbus_menu_gen_interface_info.parent_struct.properties[n] != NULL; n++)
@@ -3123,8 +3727,13 @@ _sn_dbus_menu_gen_emit_changed (gpointer user_data)
   guint num_changes;
 
   g_mutex_lock (&skeleton->priv->lock);
+#if GLIB_VERSION_MAX_ALLOWED >= GLIB_VERSION_2_84
+  g_variant_builder_init_static (&builder, G_VARIANT_TYPE ("a{sv}"));
+  g_variant_builder_init_static (&invalidated_builder, G_VARIANT_TYPE ("as"));
+#else
   g_variant_builder_init (&builder, G_VARIANT_TYPE ("a{sv}"));
   g_variant_builder_init (&invalidated_builder, G_VARIANT_TYPE ("as"));
+#endif
   for (l = skeleton->priv->changed_properties, num_changes = 0; l != NULL; l = l->next)
     {
       ChangedProperty *cp = l->data;
@@ -3266,7 +3875,7 @@ sn_dbus_menu_gen_skeleton_get_version (SnDBusMenuGen *object)
   SnDBusMenuGenSkeleton *skeleton = SN_DBUS_MENU_GEN_SKELETON (object);
   guint value;
   g_mutex_lock (&skeleton->priv->lock);
-  value = g_value_get_uint (&(skeleton->priv->properties[0]));
+  value = g_marshal_value_peek_uint (&(skeleton->priv->properties[0]));
   g_mutex_unlock (&skeleton->priv->lock);
   return value;
 }
@@ -3277,7 +3886,7 @@ sn_dbus_menu_gen_skeleton_get_text_direction (SnDBusMenuGen *object)
   SnDBusMenuGenSkeleton *skeleton = SN_DBUS_MENU_GEN_SKELETON (object);
   const gchar *value;
   g_mutex_lock (&skeleton->priv->lock);
-  value = g_value_get_string (&(skeleton->priv->properties[1]));
+  value = g_marshal_value_peek_string (&(skeleton->priv->properties[1]));
   g_mutex_unlock (&skeleton->priv->lock);
   return value;
 }
@@ -3288,7 +3897,7 @@ sn_dbus_menu_gen_skeleton_get_status (SnDBusMenuGen *object)
   SnDBusMenuGenSkeleton *skeleton = SN_DBUS_MENU_GEN_SKELETON (object);
   const gchar *value;
   g_mutex_lock (&skeleton->priv->lock);
-  value = g_value_get_string (&(skeleton->priv->properties[2]));
+  value = g_marshal_value_peek_string (&(skeleton->priv->properties[2]));
   g_mutex_unlock (&skeleton->priv->lock);
   return value;
 }
@@ -3299,7 +3908,7 @@ sn_dbus_menu_gen_skeleton_get_icon_theme_path (SnDBusMenuGen *object)
   SnDBusMenuGenSkeleton *skeleton = SN_DBUS_MENU_GEN_SKELETON (object);
   const gchar *const *value;
   g_mutex_lock (&skeleton->priv->lock);
-  value = g_value_get_boxed (&(skeleton->priv->properties[3]));
+  value = g_marshal_value_peek_boxed (&(skeleton->priv->properties[3]));
   g_mutex_unlock (&skeleton->priv->lock);
   return value;
 }

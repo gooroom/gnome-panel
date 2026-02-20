@@ -1,3 +1,40 @@
+Version 3.56.0
+==============
+- Add missing figures for manuals. (!76)
+- Fixes to clock applet. (!64, !65)
+- Updated translations.
+
+Version 3.54.0
+==============
+- Place launched applications into a systemd scope. (!72)
+- Update _GNOME_WM_STRUT_AREA when panel position changes. (gnome-flashback#95)
+- Updated translations.
+
+Version 3.52.0
+==============
+- Support color-scheme setting. (!59)
+- Make icon space from border configurable. (#20)
+- Updated translations.
+
+Version 3.50.0
+==============
+- Updated translations.
+
+Version 3.49.1
+==============
+- Remove toggle-hidden keybinding.
+- Updated translations.
+
+Version 3.47.1
+==============
+- Fix memory leaks in clock applet. (#42)
+- Fix clock hands position. (#43)
+- Remove documentation. (#32)
+- Remember current location in clock applet. (#44)
+- Remove size hints API.
+- Do not load broken launchers. (#40)
+- Updated translations.
+
 Version 3.46.0
 ==============
 - Port to WnckHandle. (!5)
