@@ -1,0 +1,31 @@
+Description: Widen notification area and SNI icon spacing
+ Increase padding for sn-item and na-tray-applet icon-padding to
+ better match the spacing used by gooroom-integration-applet (20px
+ between modules). Add margin-right to na-tray-applet to visually
+ separate it from the adjacent indicator-applet.
+Author: jongkyung.woo <jkwoo@gooroom.kr>
+Last-Update: 2026-03-27
+
+Index: gnome-panel.git/data/theme/common.css
+===================================================================
+--- gnome-panel.git.orig/data/theme/common.css
++++ gnome-panel.git/data/theme/common.css
+@@ -58,7 +58,8 @@ panel-toplevel.vertical gp-menu-button .
+ }
+ 
+ na-tray-applet {
+-  -NaApplet-icon-padding: 4;
++  -NaApplet-icon-padding: 12;
++  margin-right: 20px;
+ }
+ 
+ gp-applet.separator > separator {
+@@ -67,7 +68,7 @@ gp-applet.separator > separator {
+ 
+ .horizontal sn-item,
+ .horizontal .system-indicators > menubar > menuitem {
+-  padding: 0px 4px;
++  padding: 0px 12px;
+ }
+ 
+ .vertical sn-item,

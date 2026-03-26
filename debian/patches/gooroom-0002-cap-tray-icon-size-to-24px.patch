@@ -1,0 +1,32 @@
+Description: Cap notification area and SNI icon size to 24px
+ The dynamic panel_icon_size returns 48px for a 60px panel, which is too
+ large and causes visual inconsistency with other Gooroom applets that
+ use a fixed 24px tray icon size. Cap the icon size at 24px to match
+ gooroom-integration-applet and gooroom-showdesktop-applet.
+Author: jongkyung.woo <jkwoo@gooroom.kr>
+Last-Update: 2026-03-26
+
+--- a/modules/notification-area/na-applet.c
++++ b/modules/notification-area/na-applet.c
+@@ -42,6 +42,9 @@ update_icon_size (NaApplet *self)
+
+   icon_size = gp_applet_get_panel_icon_size (GP_APPLET (self));
+
++  if (icon_size > 24)
++    icon_size = 24;
++
+   na_tray_set_icon_size (self->tray, icon_size);
+ }
+
+--- a/modules/status-notifier/sn-item-v0.c
++++ b/modules/status-notifier/sn-item-v0.c
+@@ -231,6 +231,9 @@ update (SnItemV0 *v0)
+   applet = sn_item_get_applet (SN_ITEM (v0));
+   icon_size = gp_applet_get_panel_icon_size (GP_APPLET (applet));
+
++  if (icon_size > 24)
++    icon_size = 24;
++
+   if (v0->icon_name != NULL && *v0->icon_name != '\0')
+     {
+       GtkIconTheme *icon_theme;
