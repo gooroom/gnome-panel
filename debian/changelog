@@ -1,3 +1,9 @@
+gnome-panel (3.56.0-1+grm5u1) gooroom-5.0; urgency=medium
+
+  * local package: Release for gooroom-5.0
+
+ -- jongkyung.woo <jkwoo@gooroom.kr>  Thu, 07 May 2026 15:37:01 +0900
+
 gnome-panel (3.56.0-1+grm5~alpha1) gooroom-5.0-unstable; urgency=medium
 
   [ Gooroom ]
